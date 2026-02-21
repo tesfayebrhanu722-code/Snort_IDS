@@ -1,0 +1,18 @@
+# Run Snort
+sudo snort -c /etc/snort/snort.lua -i wlan0 -A fast
+
+# 1. ICMP Ping
+ping <Target_IP>
+
+# 2. SSH Attempt
+ssh user@<Target_IP>
+
+# 3. TCP SYN Scan
+nmap -sS -p 20-1024 <Target_IP>
+
+# 4. HTTP Scan
+nmap -p 80 <Target_IP>
+
+# 5. Dns Exfiltration
+dig malware.com @<target_ip>
+

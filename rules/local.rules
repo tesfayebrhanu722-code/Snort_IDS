@@ -1,0 +1,15 @@
+# ICMP Ping Detection
+alert icmp any any -> $HOME_NET any (msg:"ICMP Ping Detected"; sid:1000001; rev:1;)
+
+# SSH Brute Force
+alert tcp any any -> $HOME_NET 22 (msg:"SSH Connection Attempt"; sid:1000002; rev:1;)
+
+# HTTP Scanner / SQLMap
+alert tcp any any -> $HOME_NET 80 (msg:"Suspicious HTTP Scanner"; content:"sqlmap"; sid:1000003; rev:1;)
+
+# DNS Exfiltration (Fake domain for testing)
+alert udp any any -> $HOME_NET 53 (msg:"Suspicious DNS Request"; content:"malware.com"; sid:1000004; rev:1;)
+
+# TCP SYN Scan Detection
+alert tcp any any -> $HOME_NET any (msg:"TCP SYN Port Scan Detected"; flags:S; sid:1000005; rev:1;)
+
